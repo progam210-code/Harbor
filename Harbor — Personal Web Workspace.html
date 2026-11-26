@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor — Personal Web Workspace</title>
+  <style>
+:root {
+  /* Light Theme — Warm Alabaster & Crisp Paper */
+  --bg-canvas: #f8f7f4;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1efe9;
+  --bg-surface-hover: #eae6dc;
+  --bg-overlay: rgba(15, 23, 42, 0.48);
+
+  --text-primary: #14171c;
+  --text-secondary: #4b5563;
+  --text-muted: #71717a;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #e6e4dd;
+  --border-strong: #d0cdc2;
+
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-primary-soft: rgba(37, 99, 235, 0.08);
+
+  --status-success: #15803d;
+  --status-success-soft: rgba(21, 128, 61, 0.1);
+  --status-warning: #b45309;
+  --status-warning-soft: rgba(180, 83, 9, 0.1);
+  --status-danger: #dc2626;
+  --status-danger-soft: rgba(220, 38, 38, 0.1);
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radius System */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  /* Layered Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+
+  --max-width: 1160px;
+  --header-height: 64px;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0d1015;
+  --bg-surface: #151921;
+  --bg-surface-subtle: #1c222d;
+  --bg-surface-hover: #252c3a;
+  --bg-overlay: rgba(0, 0, 0, 0.7);
+
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --text-inverse: #0d1015;
+
+  --border-subtle: #242a35;
+  --border-strong: #363f4f;
+
+  --accent-primary: #60a5fa;
+  --accent-primary-hover: #93c5fd;
+  --accent-primary-soft: rgba(96, 165, 250, 0.14);
+
+  --status-success: #4ade80;
+  --status-success-soft: rgba(74, 222, 128, 0.14);
+  --status-warning: #fbbf24;
+  --status-warning-soft: rgba(251, 191, 36, 0.14);
+  --status-danger: #f87171;
+  --status-danger-soft: rgba(248, 113, 113, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--duration-normal) var(--ease-standard),
+              color var(--duration-normal) var(--ease-standard);
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Header & Navigation */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-height);
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--text-primary);
+  color: var(--bg-canvas);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.nav-link {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard);
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Sync & Role Pills */
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.sync-pill.synced .sync-dot { background: var(--status-success); }
+.sync-pill.syncing .sync-dot { background: var(--accent-primary); }
+.sync-pill.offline .sync-dot { background: var(--status-warning); }
+.sync-pill.error .sync-dot { background: var(--status-danger); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-surface-subtle);
+  border-color: var(--border-strong);
+  text-decoration: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.btn-danger {
+  background: var(--status-danger);
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+/* Main Content */
+.main-content {
+  padding: var(--space-8) 0 var(--space-12);
+  min-height: calc(100vh - var(--header-height) - 70px);
+}
+
+/* Dedicated First-Page Onboarding Stage */
+.onboarding-stage {
+  max-width: 820px;
+  margin: var(--space-8) auto;
+  text-align: center;
+}
+
+.onboarding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+}
+
+.onboarding-title {
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-3);
+}
+
+.onboarding-sub {
+  font-size: 1.04rem;
+  color: var(--text-secondary);
+  max-width: 56ch;
+  margin: 0 auto var(--space-8);
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  text-align: left;
+  margin-bottom: var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .audience-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.audience-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.audience-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.audience-option.selected {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-soft), var(--shadow-sm);
+}
+
+.audience-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.audience-title {
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.audience-desc {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Search Bar */
+.search-box {
+  position: relative;
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 13px 48px 13px 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.98rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-soft), var(--shadow-sm);
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.search-kbd {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+}
+
+/* Section Headers */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Category Pills */
+.category-bar {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-5);
+  scrollbar-width: thin;
+}
+
+.pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.pill:hover {
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+}
+
+.pill.active {
+  background: var(--text-primary);
+  color: var(--bg-canvas);
+  border-color: var(--text-primary);
+}
+
+/* Website Cards */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.site-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.site-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.site-card.dragging {
+  opacity: 0.5;
+  border-style: dashed;
+}
+
+.cards-list .site-card {
+  flex-direction: row;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+}
+
+.cards-list .site-card:hover {
+  transform: none;
+}
+
+.site-card-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.site-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.96rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  user-select: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.site-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.site-name {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-domain {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cards-list .site-desc {
+  display: none;
+}
+
+.site-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cards-list .site-actions {
+  border-top: none;
+  padding-top: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-size: 0.73rem;
+  font-weight: 500;
+  background: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+}
+
+.badge-success {
+  background: var(--status-success-soft);
+  color: var(--status-success);
+}
+
+.badge-accent {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+/* Panels & Forms */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-panel {
+  max-width: 460px;
+  margin: var(--space-8) auto;
+}
+
+.form-group {
+  margin-bottom: var(--space-4);
+}
+
+.form-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-soft);
+}
+
+.form-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  margin-bottom: var(--space-4);
+  border: 1px solid transparent;
+}
+
+.alert-info {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.alert-danger {
+  background: var(--status-danger-soft);
+  color: var(--status-danger);
+  border-color: var(--status-danger);
+}
+
+.alert-success {
+  background: var(--status-success-soft);
+  color: var(--status-success);
+  border-color: var(--status-success);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: var(--space-10) var(--space-4);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+}
+
+.empty-state h3 {
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  z-index: 100;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-md);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-surface-subtle);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-4);
+}
+
+.modal-tab {
+  flex: 1;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.modal-tab.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: var(--space-5);
+  right: var(--space-5);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.toast {
+  background: var(--text-primary);
+  color: var(--bg-canvas);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+th {
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-surface-subtle);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Footer */
+.app-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: var(--space-5) 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+  }
+  .mobile-nav {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+  }
+}
+
+@media (min-width: 721px) {
+  .mobile-nav {
+    display: none;
+  }
+}
+
+
+/* Atmospheric Hero Banner (Screenshot-inspired) */
+.hero-banner {
+  background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.35), transparent 50%),
+              radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.22), transparent 45%),
+              linear-gradient(135deg, #161e31 0%, #242b52 52%, #2e3b7a 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 52px 24px 44px;
+  margin-bottom: 32px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.hero-banner-title {
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  max-width: 24ch;
+  margin: 0 auto 10px;
+}
+.hero-banner-sub {
+  font-size: 0.98rem;
+  color: rgba(226, 232, 240, 0.86);
+  max-width: 54ch;
+  margin: 0 auto 26px;
+}
+.hero-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 680px;
+  margin: 0 auto 28px;
+  background: #ffffff;
+  padding: 6px 6px 6px 16px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+}
+.hero-search-pill input {
+  flex: 1 1 200px;
+  min-width: 160px;
+  border: none;
+  background: transparent;
+  color: #14171c;
+  font-size: 0.94rem;
+  padding: 6px 4px;
+  outline: none;
+}
+.hero-search-pill input::placeholder { color: #9ca3af; }
+.hero-search-divider {
+  width: 1px;
+  height: 24px;
+  background: #e5e7eb;
+}
+.hero-search-pill select {
+  flex: 0 1 128px;
+  max-width: 128px;
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 6px 4px;
+  outline: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.hero-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 170px));
+  justify-content: center;
+  gap: 14px;
+}
+.hero-stat-box {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.hero-stat-num {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+.hero-stat-lbl {
+  font-size: 0.76rem;
+  color: rgba(226, 232, 240, 0.85);
+}
+@media (max-width: 640px) {
+  .hero-search-pill { flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
+  .hero-search-pill input { flex: 1 1 100%; width: 100%; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
+  .hero-search-pill select { flex: 1 1 auto; max-width: none; }
+  .hero-search-divider { display: none; }
+  .hero-stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="container header-inner">
+        <a href="#/" class="brand" data-route="/">
+          <span class="brand-mark" style="background:#4f46e5;color:#fff" aria-hidden="true">H</span>
+          <span>HARBOR</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation" id="desktop-nav"></nav>
+        <div class="header-actions" id="header-actions"></div>
+      </div>
+    </header>
+    <nav class="mobile-nav" aria-label="Mobile navigation" id="mobile-nav"></nav>
+    <main class="main-content">
+      <div class="container" id="main-view" tabindex="-1"></div>
+    </main>
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <span>Harbor — Everything you need on the web. Easily accessible.</span>
+        <div class="footer-links">
+          <a href="#/discover" data-route="/discover">Directory</a>
+          <a href="#/privacy" data-route="/privacy">Privacy Policy</a>
+          <a href="#/terms" data-route="/terms">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    const CATEGORIES = [{"id": "cat_productivity", "slug": "productivity", "name": "Productivity", "description": "Notes, calendars, tasks, and everyday focus tools", "sort_order": 1}, {"id": "cat_business", "slug": "business", "name": "Business", "description": "Operations, collaboration, CRM, and company tools", "sort_order": 2}, {"id": "cat_education", "slug": "education", "name": "Education", "description": "Courses, interactive learning, and academic platforms", "sort_order": 3}, {"id": "cat_development", "slug": "development", "name": "Development", "description": "Code hosting, documentation, APIs, and cloud platforms", "sort_order": 4}, {"id": "cat_design", "slug": "design", "name": "Design", "description": "UI design, illustration, typography, and visual assets", "sort_order": 5}, {"id": "cat_communication", "slug": "communication", "name": "Communication", "description": "Email, video calls, team chat, and messaging", "sort_order": 6}, {"id": "cat_entertainment", "slug": "entertainment", "name": "Entertainment", "description": "Video, music, podcasts, and reading", "sort_order": 7}, {"id": "cat_utilities", "slug": "utilities", "name": "Utilities", "description": "Converters, maps, translation, and everyday web tools", "sort_order": 8}, {"id": "cat_research", "slug": "research", "name": "Research", "description": "Encyclopedias, papers, archives, and data sources", "sort_order": 9}, {"id": "cat_creativity", "slug": "creativity", "name": "Creativity", "description": "Writing, audio, photography, and creative publishing", "sort_order": 10}, {"id": "cat_finance", "slug": "finance", "name": "Finance", "description": "Banking, budgeting, market data, and payments", "sort_order": 11}, {"id": "cat_technology", "slug": "technology", "name": "Technology", "description": "Tech news, hardware, security, and open-source ecosystems", "sort_order": 12}];
+    const DIRECTORY = [{"id": "site_1", "name": "Notion", "url": "https://www.notion.so", "description": "Connected workspace for notes, docs, wikis, and project tracking.", "category_id": "cat_productivity", "category_name": "Productivity", "category_slug": "productivity", "keywords": "notes docs wiki workspace organize", "accent_color": "#191919", "audience_tags": "business,individual,student", "is_featured": true, "popularity_score": 96}, {"id": "site_2", "name": "Google Calendar", "url": "https://calendar.google.com", "description": "Time-management and scheduling calendar for events and reminders.", "category_id": "cat_productivity", "category_name": "Productivity", "category_slug": "productivity", "keywords": "calendar schedule events meetings time", "accent_color": "#1A73E8", "audience_tags": "business,individual,student", "is_featured": true, "popularity_score": 95}, {"id": "site_3", "name": "Todoist", "url": "https://todoist.com", "description": "Clean task manager and to-do list for personal and team planning.", "category_id": "cat_productivity", "category_name": "Productivity", "category_slug": "productivity", "keywords": "tasks todo checklist planner", "accent_color": "#E44332", "audience_tags": "individual,student,business", "is_featured": false, "popularity_score": 88}, {"id": "site_4", "name": "Obsidian", "url": "https://obsidian.md", "description": "Private, markdown-based knowledge base and note-taking app.", "category_id": "cat_productivity", "category_name": "Productivity", "category_slug": "productivity", "keywords": "markdown notes knowledge graph pkm", "accent_color": "#7C3AED", "audience_tags": "individual,student", "is_featured": false, "popularity_score": 87}, {"id": "site_5", "name": "Trello", "url": "https://trello.com", "description": "Visual kanban boards for organizing projects and workflows.", "category_id": "cat_productivity", "category_name": "Productivity", "category_slug": "productivity", "keywords": "kanban boards cards project management", "accent_color": "#0052CC", "audience_tags": "business,student,individual", "is_featured": false, "popularity_score": 86}, {"id": "site_6", "name": "Google Drive", "url": "https://drive.google.com", "description": "Cloud file storage, documents, spreadsheets, and sharing.", "category_id": "cat_productivity", "category_name": "Productivity", "category_slug": "productivity", "keywords": "cloud storage files docs sheets", "accent_color": "#0F9D58", "audience_tags": "business,individual,student", "is_featured": true, "popularity_score": 97}, {"id": "site_7", "name": "Linear", "url": "https://linear.app", "description": "Streamlined issue tracking and product planning for modern teams.", "category_id": "cat_business", "category_name": "Business", "category_slug": "business", "keywords": "issues roadmap product sprint engineering", "accent_color": "#5E6AD2", "audience_tags": "business", "is_featured": true, "popularity_score": 91}, {"id": "site_8", "name": "Stripe", "url": "https://stripe.com", "description": "Online payment processing and financial infrastructure for businesses.", "category_id": "cat_business", "category_name": "Business", "category_slug": "business", "keywords": "payments billing checkout invoicing", "accent_color": "#635BFF", "audience_tags": "business", "is_featured": false, "popularity_score": 90}, {"id": "site_9", "name": "HubSpot", "url": "https://www.hubspot.com", "description": "Customer relationship management, marketing, and sales platform.", "category_id": "cat_business", "category_name": "Business", "category_slug": "business", "keywords": "crm sales marketing leads", "accent_color": "#FF7A59", "audience_tags": "business", "is_featured": false, "popularity_score": 84}, {"id": "site_10", "name": "Asana", "url": "https://asana.com", "description": "Work management platform for coordinating team projects and goals.", "category_id": "cat_business", "category_name": "Business", "category_slug": "business", "keywords": "projects workflows team goals", "accent_color": "#F06A6A", "audience_tags": "business", "is_featured": false, "popularity_score": 85}, {"id": "site_11", "name": "Airtable", "url": "https://www.airtable.com", "description": "Flexible relational spreadsheets and operational databases.", "category_id": "cat_business", "category_name": "Business", "category_slug": "business", "keywords": "database spreadsheet operations no-code", "accent_color": "#18BFFF", "audience_tags": "business,individual", "is_featured": false, "popularity_score": 86}, {"id": "site_12", "name": "LinkedIn", "url": "https://www.linkedin.com", "description": "Professional network for career profiles, hiring, and industry news.", "category_id": "cat_business", "category_name": "Business", "category_slug": "business", "keywords": "career jobs network professional", "accent_color": "#0A66C2", "audience_tags": "business,individual,student", "is_featured": false, "popularity_score": 92}, {"id": "site_13", "name": "Khan Academy", "url": "https://www.khanacademy.org", "description": "Free world-class lessons in math, science, computing, and history.", "category_id": "cat_education", "category_name": "Education", "category_slug": "education", "keywords": "math science learning free courses", "accent_color": "#14BF96", "audience_tags": "student,individual", "is_featured": true, "popularity_score": 94}, {"id": "site_14", "name": "Coursera", "url": "https://www.coursera.org", "description": "Online courses, certificates, and degrees from top universities.", "category_id": "cat_education", "category_name": "Education", "category_slug": "education", "keywords": "courses university certificates mooc", "accent_color": "#0056D2", "audience_tags": "student,individual,business", "is_featured": false, "popularity_score": 89}, {"id": "site_15", "name": "MIT OpenCourseWare", "url": "https://ocw.mit.edu", "description": "Free lecture notes, exams, and videos from MIT courses.", "category_id": "cat_education", "category_name": "Education", "category_slug": "education", "keywords": "mit lectures university stem free", "accent_color": "#A31F34", "audience_tags": "student,individual", "is_featured": true, "popularity_score": 88}, {"id": "site_16", "name": "Duolingo", "url": "https://www.duolingo.com", "description": "Interactive language learning through bite-sized daily lessons.", "category_id": "cat_education", "category_name": "Education", "category_slug": "education", "keywords": "languages spanish french practice", "accent_color": "#58CC02", "audience_tags": "individual,student", "is_featured": false, "popularity_score": 91}, {"id": "site_17", "name": "edX", "url": "https://www.edx.org", "description": "University-level online courses across computer science, business, and humanities.", "category_id": "cat_education", "category_name": "Education", "category_slug": "education", "keywords": "courses degrees university learning", "accent_color": "#02262B", "audience_tags": "student,individual", "is_featured": false, "popularity_score": 83}, {"id": "site_18", "name": "Quizlet", "url": "https://quizlet.com", "description": "Digital flashcards and study tools for active recall and exam prep.", "category_id": "cat_education", "category_name": "Education", "category_slug": "education", "keywords": "flashcards study memory exam", "accent_color": "#4255FF", "audience_tags": "student", "is_featured": false, "popularity_score": 85}, {"id": "site_19", "name": "GitHub", "url": "https://github.com", "description": "Code hosting, version control, pull requests, and open-source collaboration.", "category_id": "cat_development", "category_name": "Development", "category_slug": "development", "keywords": "git code repositories open source dev", "accent_color": "#24292F", "audience_tags": "business,individual,student", "is_featured": true, "popularity_score": 98}, {"id": "site_20", "name": "MDN Web Docs", "url": "https://developer.mozilla.org", "description": "Authoritative documentation for HTML, CSS, JavaScript, and Web APIs.", "category_id": "cat_development", "category_name": "Development", "category_slug": "development", "keywords": "html css javascript docs reference web", "accent_color": "#1B1B1B", "audience_tags": "individual,student,business", "is_featured": true, "popularity_score": 93}, {"id": "site_21", "name": "Stack Overflow", "url": "https://stackoverflow.com", "description": "Community Q&A for software developers and debugging.", "category_id": "cat_development", "category_name": "Development", "category_slug": "development", "keywords": "programming questions debugging code", "accent_color": "#F48024", "audience_tags": "individual,student,business", "is_featured": false, "popularity_score": 90}, {"id": "site_22", "name": "Vercel", "url": "https://vercel.com", "description": "Frontend cloud platform for deploying web applications and previews.", "category_id": "cat_development", "category_name": "Development", "category_slug": "development", "keywords": "hosting deploy frontend nextjs", "accent_color": "#111111", "audience_tags": "business,individual", "is_featured": false, "popularity_score": 87}, {"id": "site_23", "name": "Cloudflare", "url": "https://www.cloudflare.com", "description": "DNS, CDN, DDoS protection, and edge computing services.", "category_id": "cat_development", "category_name": "Development", "category_slug": "development", "keywords": "dns cdn security workers network", "accent_color": "#F38020", "audience_tags": "business,individual", "is_featured": false, "popularity_score": 88}, {"id": "site_24", "name": "CodePen", "url": "https://codepen.io", "description": "Browser-based sandbox for testing and showcasing HTML, CSS, and JS.", "category_id": "cat_development", "category_name": "Development", "category_slug": "development", "keywords": "frontend sandbox css html demo", "accent_color": "#1E1F26", "audience_tags": "individual,student", "is_featured": false, "popularity_score": 82}, {"id": "site_25", "name": "Figma", "url": "https://www.figma.com", "description": "Collaborative interface design, prototyping, and design systems tool.", "category_id": "cat_design", "category_name": "Design", "category_slug": "design", "keywords": "ui ux design prototype vector", "accent_color": "#A259FF", "audience_tags": "business,individual,student", "is_featured": true, "popularity_score": 95}, {"id": "site_26", "name": "Dribbble", "url": "https://dribbble.com", "description": "Showcase and discovery platform for digital designers.", "category_id": "cat_design", "category_name": "Design", "category_slug": "design", "keywords": "inspiration portfolio ui illustration", "accent_color": "#EA4C89", "audience_tags": "individual,business", "is_featured": false, "popularity_score": 82}, {"id": "site_27", "name": "Coolors", "url": "https://coolors.co", "description": "Fast color palette generator and contrast checker for designers.", "category_id": "cat_design", "category_name": "Design", "category_slug": "design", "keywords": "colors palette hex contrast", "accent_color": "#0066FF", "audience_tags": "individual,student,business", "is_featured": false, "popularity_score": 84}, {"id": "site_28", "name": "Google Fonts", "url": "https://fonts.google.com", "description": "Open-source font library and typography specimens for web and print.", "category_id": "cat_design", "category_name": "Design", "category_slug": "design", "keywords": "fonts typography icons serif sans", "accent_color": "#4285F4", "audience_tags": "individual,business,student", "is_featured": false, "popularity_score": 89}, {"id": "site_29", "name": "Unsplash", "url": "https://unsplash.com", "description": "High-resolution photography shared freely by photographers worldwide.", "category_id": "cat_design", "category_name": "Design", "category_slug": "design", "keywords": "photos images stock photography", "accent_color": "#111111", "audience_tags": "individual,business,student", "is_featured": false, "popularity_score": 88}, {"id": "site_30", "name": "Canva", "url": "https://www.canva.com", "description": "Accessible graphic design platform for presentations, posters, and social media.", "category_id": "cat_design", "category_name": "Design", "category_slug": "design", "keywords": "graphics templates posters slides", "accent_color": "#00C4CC", "audience_tags": "individual,student,business", "is_featured": false, "popularity_score": 92}, {"id": "site_31", "name": "Gmail", "url": "https://mail.google.com", "description": "Fast, searchable webmail and email organization by Google.", "category_id": "cat_communication", "category_name": "Communication", "category_slug": "communication", "keywords": "email mail inbox messages", "accent_color": "#EA4335", "audience_tags": "business,individual,student", "is_featured": true, "popularity_score": 97}, {"id": "site_32", "name": "Slack", "url": "https://slack.com", "description": "Channel-based team messaging and workplace communication.", "category_id": "cat_communication", "category_name": "Communication", "category_slug": "communication", "keywords": "chat team messaging channels", "accent_color": "#4A154B", "audience_tags": "business,student", "is_featured": true, "popularity_score": 91}, {"id": "site_33", "name": "Zoom", "url": "https://zoom.us", "description": "Video conferencing, online meetings, and screen sharing.", "category_id": "cat_communication", "category_name": "Communication", "category_slug": "communication", "keywords": "video calls meetings webinar", "accent_color": "#2D8CFF", "audience_tags": "business,student,individual", "is_featured": false, "popularity_score": 90}, {"id": "site_34", "name": "Discord", "url": "https://discord.com", "description": "Voice, video, and text communities for study groups, teams, and friends.", "category_id": "cat_communication", "category_name": "Communication", "category_slug": "communication", "keywords": "voice chat servers community", "accent_color": "#5865F2", "audience_tags": "individual,student", "is_featured": false, "popularity_score": 92}, {"id": "site_35", "name": "Proton Mail", "url": "https://proton.me/mail", "description": "End-to-end encrypted email service focused on privacy.", "category_id": "cat_communication", "category_name": "Communication", "category_slug": "communication", "keywords": "encrypted email privacy secure", "accent_color": "#6D4AFF", "audience_tags": "individual,business", "is_featured": false, "popularity_score": 84}, {"id": "site_36", "name": "YouTube", "url": "https://www.youtube.com", "description": "Video platform for tutorials, documentaries, music, and creators.", "category_id": "cat_entertainment", "category_name": "Entertainment", "category_slug": "entertainment", "keywords": "video tutorials music streams", "accent_color": "#FF0000", "audience_tags": "individual,student,business", "is_featured": true, "popularity_score": 98}, {"id": "site_37", "name": "Spotify", "url": "https://open.spotify.com", "description": "Music and podcast streaming directly in your browser.", "category_id": "cat_entertainment", "category_name": "Entertainment", "category_slug": "entertainment", "keywords": "music podcasts audio playlists", "accent_color": "#1DB954", "audience_tags": "individual,student", "is_featured": true, "popularity_score": 95}, {"id": "site_38", "name": "Netflix", "url": "https://www.netflix.com", "description": "Streaming service for films, series, and documentaries.", "category_id": "cat_entertainment", "category_name": "Entertainment", "category_slug": "entertainment", "keywords": "movies series streaming tv", "accent_color": "#E50914", "audience_tags": "individual", "is_featured": false, "popularity_score": 91}, {"id": "site_39", "name": "Twitch", "url": "https://www.twitch.tv", "description": "Live streaming platform for gaming, creative arts, and events.", "category_id": "cat_entertainment", "category_name": "Entertainment", "category_slug": "entertainment", "keywords": "livestream gaming broadcasts", "accent_color": "#9146FF", "audience_tags": "individual", "is_featured": false, "popularity_score": 85}, {"id": "site_40", "name": "Goodreads", "url": "https://www.goodreads.com", "description": "Book discovery, reading lists, and community reviews.", "category_id": "cat_entertainment", "category_name": "Entertainment", "category_slug": "entertainment", "keywords": "books reading reviews library", "accent_color": "#553B08", "audience_tags": "individual,student", "is_featured": false, "popularity_score": 81}, {"id": "site_41", "name": "Google Maps", "url": "https://maps.google.com", "description": "Interactive maps, directions, transit routes, and local places.", "category_id": "cat_utilities", "category_name": "Utilities", "category_slug": "utilities", "keywords": "maps navigation directions transit", "accent_color": "#34A853", "audience_tags": "individual,business,student", "is_featured": true, "popularity_score": 96}, {"id": "site_42", "name": "DeepL Translator", "url": "https://www.deepl.com/translator", "description": "Accurate neural translation across dozens of languages.", "category_id": "cat_utilities", "category_name": "Utilities", "category_slug": "utilities", "keywords": "translate language dictionary", "accent_color": "#0F2B46", "audience_tags": "individual,business,student", "is_featured": true, "popularity_score": 90}, {"id": "site_43", "name": "Google Translate", "url": "https://translate.google.com", "description": "Instant text, document, and website translation.", "category_id": "cat_utilities", "category_name": "Utilities", "category_slug": "utilities", "keywords": "translate languages text", "accent_color": "#4285F4", "audience_tags": "individual,student,business", "is_featured": false, "popularity_score": 93}, {"id": "site_44", "name": "Speedtest", "url": "https://www.speedtest.net", "description": "Measure internet download, upload speed, and latency.", "category_id": "cat_utilities", "category_name": "Utilities", "category_slug": "utilities", "keywords": "internet speed bandwidth ping", "accent_color": "#141526", "audience_tags": "individual,business", "is_featured": false, "popularity_score": 84}, {"id": "site_45", "name": "1Password", "url": "https://1password.com", "description": "Password manager for storing logins, passkeys, and secure notes.", "category_id": "cat_utilities", "category_name": "Utilities", "category_slug": "utilities", "keywords": "passwords security vault passkeys", "accent_color": "#0572EC", "audience_tags": "individual,business", "is_featured": false, "popularity_score": 86}, {"id": "site_46", "name": "Excalidraw", "url": "https://excalidraw.com", "description": "Virtual hand-drawn style whiteboard for quick diagrams and sketches.", "category_id": "cat_utilities", "category_name": "Utilities", "category_slug": "utilities", "keywords": "whiteboard diagram sketch draw", "accent_color": "#6965DB", "audience_tags": "business,student,individual", "is_featured": true, "popularity_score": 89}, {"id": "site_47", "name": "Wikipedia", "url": "https://www.wikipedia.org", "description": "Free, multilingual encyclopedia maintained by volunteers worldwide.", "category_id": "cat_research", "category_name": "Research", "category_slug": "research", "keywords": "encyclopedia reference facts knowledge", "accent_color": "#3366CC", "audience_tags": "individual,student,business", "is_featured": true, "popularity_score": 97}, {"id": "site_48", "name": "Google Scholar", "url": "https://scholar.google.com", "description": "Search academic papers, theses, books, and citations across disciplines.", "category_id": "cat_research", "category_name": "Research", "category_slug": "research", "keywords": "papers academic citations journals", "accent_color": "#4285F4", "audience_tags": "student,individual,business", "is_featured": true, "popularity_score": 92}, {"id": "site_49", "name": "arXiv", "url": "https://arxiv.org", "description": "Open-access archive of preprints in physics, math, CS, and biology.", "category_id": "cat_research", "category_name": "Research", "category_slug": "research", "keywords": "preprints science physics cs papers", "accent_color": "#B31B1B", "audience_tags": "student,individual", "is_featured": false, "popularity_score": 86}, {"id": "site_50", "name": "Internet Archive", "url": "https://archive.org", "description": "Digital library of websites, books, audio, and historical media.", "category_id": "cat_research", "category_name": "Research", "category_slug": "research", "keywords": "wayback archive books history library", "accent_color": "#2B2B2B", "audience_tags": "individual,student", "is_featured": false, "popularity_score": 85}, {"id": "site_51", "name": "Our World in Data", "url": "https://ourworldindata.org", "description": "Research and interactive data on global living conditions and trends.", "category_id": "cat_research", "category_name": "Research", "category_slug": "research", "keywords": "statistics data charts global research", "accent_color": "#002147", "audience_tags": "student,business,individual", "is_featured": false, "popularity_score": 84}, {"id": "site_52", "name": "WolframAlpha", "url": "https://www.wolframalpha.com", "description": "Computational knowledge engine for math, science, and structured queries.", "category_id": "cat_research", "category_name": "Research", "category_slug": "research", "keywords": "math calculus computation formulas", "accent_color": "#DD1100", "audience_tags": "student,individual", "is_featured": false, "popularity_score": 87}, {"id": "site_53", "name": "Substack", "url": "https://substack.com", "description": "Independent newsletters, essays, and reader publications.", "category_id": "cat_creativity", "category_name": "Creativity", "category_slug": "creativity", "keywords": "writing newsletters essays blog", "accent_color": "#FF6719", "audience_tags": "individual,business", "is_featured": false, "popularity_score": 85}, {"id": "site_54", "name": "Medium", "url": "https://medium.com", "description": "Open publishing platform for essays, tutorials, and ideas.", "category_id": "cat_creativity", "category_name": "Creativity", "category_slug": "creativity", "keywords": "articles writing stories reading", "accent_color": "#12100E", "audience_tags": "individual,student", "is_featured": false, "popularity_score": 83}, {"id": "site_55", "name": "Behance", "url": "https://www.behance.net", "description": "Creative portfolios across illustration, branding, and photography.", "category_id": "cat_creativity", "category_name": "Creativity", "category_slug": "creativity", "keywords": "portfolio art branding creative", "accent_color": "#1769FF", "audience_tags": "individual,student", "is_featured": false, "popularity_score": 81}, {"id": "site_56", "name": "SoundCloud", "url": "https://soundcloud.com", "description": "Independent music, audio uploads, and emerging artists.", "category_id": "cat_creativity", "category_name": "Creativity", "category_slug": "creativity", "keywords": "audio music tracks indie", "accent_color": "#FF5500", "audience_tags": "individual", "is_featured": false, "popularity_score": 80}, {"id": "site_57", "name": "Bandcamp", "url": "https://bandcamp.com", "description": "Direct-to-artist music discovery and independent releases.", "category_id": "cat_creativity", "category_name": "Creativity", "category_slug": "creativity", "keywords": "music indie albums artists", "accent_color": "#1DA0C3", "audience_tags": "individual", "is_featured": false, "popularity_score": 79}, {"id": "site_58", "name": "Yahoo Finance", "url": "https://finance.yahoo.com", "description": "Stock quotes, market news, portfolios, and financial data.", "category_id": "cat_finance", "category_name": "Finance", "category_slug": "finance", "keywords": "stocks markets investing tickers", "accent_color": "#6001D2", "audience_tags": "individual,business", "is_featured": true, "popularity_score": 89}, {"id": "site_59", "name": "Wise", "url": "https://wise.com", "description": "Transparent international money transfers and multi-currency accounts.", "category_id": "cat_finance", "category_name": "Finance", "category_slug": "finance", "keywords": "currency transfers banking exchange", "accent_color": "#9FE870", "audience_tags": "individual,business", "is_featured": false, "popularity_score": 87}, {"id": "site_60", "name": "Investopedia", "url": "https://www.investopedia.com", "description": "Clear explanations of financial terms, markets, and personal finance.", "category_id": "cat_finance", "category_name": "Finance", "category_slug": "finance", "keywords": "investing finance education glossary", "accent_color": "#003B5C", "audience_tags": "individual,student", "is_featured": false, "popularity_score": 84}, {"id": "site_61", "name": "TradingView", "url": "https://www.tradingview.com", "description": "Interactive financial charts and market analysis tools.", "category_id": "cat_finance", "category_name": "Finance", "category_slug": "finance", "keywords": "charts stocks crypto forex analysis", "accent_color": "#131722", "audience_tags": "individual,business", "is_featured": false, "popularity_score": 86}, {"id": "site_62", "name": "SEC EDGAR", "url": "https://www.sec.gov/edgar/searchedgar/companysearch", "description": "Official US public company filings, 10-Ks, and financial reports.", "category_id": "cat_finance", "category_name": "Finance", "category_slug": "finance", "keywords": "filings 10-k sec reports corporate", "accent_color": "#003366", "audience_tags": "business,student", "is_featured": false, "popularity_score": 80}, {"id": "site_63", "name": "Hacker News", "url": "https://news.ycombinator.com", "description": "Community-curated technology, startup, and engineering links.", "category_id": "cat_technology", "category_name": "Technology", "category_slug": "technology", "keywords": "tech startups engineering news", "accent_color": "#FF6600", "audience_tags": "individual,business", "is_featured": true, "popularity_score": 90}, {"id": "site_64", "name": "Ars Technica", "url": "https://arstechnica.com", "description": "In-depth technology, science, and policy journalism.", "category_id": "cat_technology", "category_name": "Technology", "category_slug": "technology", "keywords": "tech news hardware science", "accent_color": "#FF4E00", "audience_tags": "individual,business", "is_featured": false, "popularity_score": 84}, {"id": "site_65", "name": "The Verge", "url": "https://www.theverge.com", "description": "Technology, consumer hardware, and digital culture reporting.", "category_id": "cat_technology", "category_name": "Technology", "category_slug": "technology", "keywords": "gadgets tech reviews news", "accent_color": "#E1127A", "audience_tags": "individual", "is_featured": false, "popularity_score": 85}, {"id": "site_66", "name": "Product Hunt", "url": "https://www.producthunt.com", "description": "Daily discovery of new software tools and technology products.", "category_id": "cat_technology", "category_name": "Technology", "category_slug": "technology", "keywords": "launches startups tools software", "accent_color": "#DA552F", "audience_tags": "business,individual", "is_featured": false, "popularity_score": 86}, {"id": "site_67", "name": "Linux Foundation", "url": "https://www.linuxfoundation.org", "description": "Open-source software governance, standards, and ecosystem projects.", "category_id": "cat_technology", "category_name": "Technology", "category_slug": "technology", "keywords": "linux open source foundation", "accent_color": "#003366", "audience_tags": "business,student,individual", "is_featured": false, "popularity_score": 78}];
+
+    // Tiny persistent DB (stores users keyed by phone number + guest state)
+    const TINY_DB_KEY = "harbor_tiny_db_v1";
+
+    function defaultTinyDb() {
+      return {
+        currentPhone: null,
+        users: {},
+        guest: {
+          onboarded: false,
+          audience_preference: "individual",
+          theme: "light",
+          layout_mode: "grid",
+          items: []
+        }
+      };
+    }
+
+    function loadTinyDb() {
+      try {
+        const raw = localStorage.getItem(TINY_DB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && parsed.guest && parsed.users) {
+            return parsed;
+          }
+        }
+      } catch {}
+      return defaultTinyDb();
+    }
+
+    let tinyDb = loadTinyDb();
+
+    // Mirror Tiny DB to IndexedDB for durable browser storage
+    function syncIndexedDb(dbSnapshot) {
+      if (!window.indexedDB) return;
+      try {
+        const req = indexedDB.open("HarborTinyDB", 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains("store")) {
+            req.result.createObjectStore("store");
+          }
+        };
+        req.onsuccess = () => {
+          const tx = req.result.transaction("store", "readwrite");
+          tx.objectStore("store").put(dbSnapshot, "db");
+        };
+      } catch {}
+    }
+
+    function saveTinyDb() {
+      try { localStorage.setItem(TINY_DB_KEY, JSON.stringify(tinyDb)); } catch {}
+      syncIndexedDb(tinyDb);
+    }
+
+    function activeRecord() {
+      if (tinyDb.currentPhone && tinyDb.users[tinyDb.currentPhone]) {
+        return tinyDb.users[tinyDb.currentPhone];
+      }
+      return tinyDb.guest;
+    }
+
+    const STARTER_PRESETS = {
+      student: ["Notion", "Khan Academy", "Google Scholar", "Quizlet", "Wikipedia", "Google Drive"],
+      professional: ["Linear", "GitHub", "Figma", "Gmail", "Slack", "Notion"],
+      individual: ["Google Drive", "Wikipedia", "Google Maps", "DeepL Translator", "Spotify", "1Password"],
+      business: ["Notion", "Stripe", "Slack", "Airtable", "LinkedIn", "Google Calendar"]
+    };
+
+    const AUDIENCE_COPY = {
+      student: { eyebrow: "Student Workspace", subtitle: "Courses, research libraries, and study tools in one calm place." },
+      professional: { eyebrow: "Professional Workspace", subtitle: "Engineering, design, docs, and communication tools one click away." },
+      individual: { eyebrow: "Personal Workspace", subtitle: "Discover trusted websites and keep your daily tools organized." },
+      business: { eyebrow: "Business Workspace", subtitle: "Team operations, finance, CRM, and scheduling in one reliable place." }
+    };
+
+    let currentRoute = "/";
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+    }
+    applyTheme(activeRecord().theme);
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+    function domainOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } }
+    function initialsOf(n) {
+      const p = (n || "?").trim().split(/\s+/);
+      return p.length >= 2 ? (p[0][0] + p[1][0]).toUpperCase() : (p[0].slice(0,2) || "?").toUpperCase();
+    }
+    function toast(msg) {
+      const r = document.getElementById("toast-root");
+      const d = document.createElement("div");
+      d.className = "toast";
+      d.textContent = msg;
+      r.appendChild(d);
+      setTimeout(() => d.remove(), 3000);
+    }
+    function closeModal() { document.getElementById("modal-root").innerHTML = ""; }
+    function openModal(title, bodyHtml, onMount) {
+      const r = document.getElementById("modal-root");
+      r.innerHTML = `<div class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-dialog"><div class="modal-header"><h2 style="font-size:1.15rem">${esc(title)}</h2><button type="button" class="icon-btn" id="m-close" aria-label="Close">&times;</button></div><div>${bodyHtml}</div></div></div>`;
+      r.querySelector("#m-close").onclick = closeModal;
+      r.querySelector(".modal-backdrop").onclick = (e) => { if (e.target.classList.contains("modal-backdrop")) closeModal(); };
+      if (onMount) onMount(r);
+    }
+
+    function normalizePhone(raw) {
+      const digits = (raw || "").replace(/[^\d+]/g, "");
+      const onlyDigits = digits.replace(/\D/g, "");
+      if (onlyDigits.length < 7 || onlyDigits.length > 15) {
+        return { ok: false, error: "Enter a valid phone number (7 to 15 digits)." };
+      }
+      return { ok: true, phone: digits.startsWith("+") ? digits : "+" + onlyDigits };
+    }
+
+    function validateUrl(raw) {
+      const t = (raw || "").trim();
+      if (!t) return { ok: false, error: "URL is required." };
+      if (/^(javascript|data|vbscript|file|blob|about):/i.test(t)) return { ok: false, error: "Unsafe URL protocol is not allowed." };
+      const c = t.includes("://") ? t : "https://" + t;
+      try {
+        const u = new URL(c);
+        if (u.protocol !== "http:" && u.protocol !== "https:") return { ok: false, error: "Only http:// and https:// URLs are allowed." };
+        if (!u.hostname || (u.hostname !== "localhost" && !u.hostname.includes("."))) return { ok: false, error: "Enter a valid domain (e.g. https://example.com)." };
+        return { ok: true, url: u.toString() };
+      } catch { return { ok: false, error: "Invalid URL format." }; }
+    }
+
+    function editDist(a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 99;
+      const dp = Array.from({length: a.length + 1}, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1] + (a[i-1]===b[j-1]?0:1));
+        }
+      }
+      return dp[a.length][b.length];
+    }
+
+    function searchDirectory(q, catSlug = "all") {
+      const ql = (q || "").trim().toLowerCase();
+      const aud = activeRecord().audience_preference;
+      const audKey = aud === "professional" ? "business" : aud;
+      return DIRECTORY
+        .filter(s => catSlug === "all" || s.category_slug === catSlug)
+        .map(s => {
+          if (!ql) return { s, score: s.popularity_score + (s.is_featured?15:0) + (s.audience_tags.includes(audKey)?10:0) };
+          const n = s.name.toLowerCase(), kw = s.keywords.toLowerCase(), cat = s.category_name.toLowerCase(), d = s.description.toLowerCase();
+          let sc = 0;
+          if (n === ql) sc += 1000;
+          else if (n.startsWith(ql)) sc += 650;
+          else if (n.includes(ql)) sc += 450;
+          for (const qt of ql.split(/\s+/)) {
+            for (const nt of n.split(/\s+/)) {
+              if (nt === qt) sc += 200;
+              else if (nt.startsWith(qt)) sc += 120;
+              else if (qt.length >= 4 && editDist(qt, nt) <= 2) sc += 90;
+            }
+            if (cat.includes(qt)) sc += 110;
+            if (kw.includes(qt)) sc += 80;
+            if (d.includes(qt)) sc += 40;
+          }
+          return { s, score: sc };
+        })
+        .filter(x => !ql || x.score > 0)
+        .sort((a,b) => b.score - a.score)
+        .map(x => x.s);
+    }
+
+    function inWorkspace(id, url) {
+      return activeRecord().items.some(i => (id && (i.website_id === id || i.id === id)) || (url && i.url === url));
+    }
+
+    function applyAudiencePreset(aud, forceReset = true) {
+      const rec = activeRecord();
+      rec.audience_preference = aud;
+      rec.onboarded = true;
+      if (forceReset || rec.items.length === 0) {
+        const names = STARTER_PRESETS[aud] || STARTER_PRESETS.individual;
+        const starter = [];
+        for (const nm of names) {
+          const found = DIRECTORY.find(d => d.name === nm);
+          if (found && !starter.some(x => x.id === found.id)) {
+            starter.push({ ...found, item_type: "directory", website_id: found.id });
+          }
+        }
+        rec.items = starter;
+      }
+      saveTinyDb();
+    }
+
+    function openPhoneSignInModal() {
+      openModal("Sign in with phone number", `
+        <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:14px">
+          Enter only your phone number to save and restore your workspace in Harbor's tiny database.
+        </p>
+        <div id="ph-err" class="alert alert-danger hidden"></div>
+        <form id="ph-form">
+          <div class="form-group">
+            <label class="form-label" for="ph-input">Phone number</label>
+            <input class="form-input" id="ph-input" type="tel" required placeholder="+91 98765 43210" autocomplete="tel" />
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px">
+            <button type="button" class="btn btn-secondary" id="ph-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="background:#4f46e5">Continue</button>
+          </div>
+        </form>
+      `, (r) => {
+        r.querySelector("#ph-cancel").onclick = closeModal;
+        r.querySelector("#ph-form").onsubmit = (e) => {
+          e.preventDefault();
+          const check = normalizePhone(r.querySelector("#ph-input").value);
+          if (!check.ok) {
+            const b = r.querySelector("#ph-err"); b.textContent = check.error; b.classList.remove("hidden"); return;
+          }
+          const phone = check.phone;
+          const isNew = !tinyDb.users[phone];
+          if (isNew) {
+            tinyDb.users[phone] = {
+              phone,
+              onboarded: tinyDb.guest.onboarded,
+              audience_preference: tinyDb.guest.audience_preference,
+              theme: tinyDb.guest.theme,
+              layout_mode: tinyDb.guest.layout_mode,
+              items: [...tinyDb.guest.items],
+              createdAt: new Date().toISOString()
+            };
+          }
+          tinyDb.currentPhone = phone;
+          saveTinyDb();
+          applyTheme(activeRecord().theme);
+          closeModal();
+          toast(isNew ? "Account created for " + phone : "Restored workspace for " + phone);
+          render();
+        };
+      });
+    }
+
+    function openAddWebsiteModal(defaultTab = "directory") {
+      let tab = defaultTab;
+      openModal("Add websites to your workspace", `
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab ${tab==='directory'?'active':''}" data-tab="directory">From Directory (67)</button>
+          <button type="button" class="modal-tab ${tab==='custom'?'active':''}" data-tab="custom">Custom URL</button>
+        </div>
+        <div id="m-dir-pane" class="${tab==='directory'?'':'hidden'}">
+          <input type="search" id="m-dir-q" class="form-input" placeholder="Search websites..." style="margin-bottom:12px" />
+          <div id="m-dir-list" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto"></div>
+        </div>
+        <form id="m-cust-pane" class="${tab==='custom'?'':'hidden'}">
+          <div id="c-err" class="alert alert-danger hidden"></div>
+          <div class="form-group"><label class="form-label">Website name</label><input class="form-input" id="c-name" required placeholder="e.g., University Portal" /></div>
+          <div class="form-group"><label class="form-label">Website URL</label><input class="form-input" id="c-url" required placeholder="https://example.com" /></div>
+          <div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn btn-secondary" id="c-cancel">Cancel</button><button type="submit" class="btn btn-primary">Add to workspace</button></div>
+        </form>
+      `, (r) => {
+        const drawDir = () => {
+          const q = r.querySelector("#m-dir-q").value;
+          const items = searchDirectory(q).slice(0, 20);
+          const list = r.querySelector("#m-dir-list");
+          list.innerHTML = items.map(s => {
+            const added = inWorkspace(s.id, s.url);
+            return `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-canvas)">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                  <div class="site-avatar" style="width:32px;height:32px;font-size:0.8rem;border-radius:8px;background:${esc(s.accent_color)}">${esc(initialsOf(s.name))}</div>
+                  <div style="min-width:0"><div style="font-weight:600;font-size:0.9rem">${esc(s.name)}</div><div style="font-size:0.76rem;color:var(--text-muted)">${esc(s.category_name)}</div></div>
+                </div>
+                ${added ? `<span class="badge badge-success">Added</span>` : `<button type="button" class="btn btn-primary btn-sm m-add-dir" data-id="${esc(s.id)}">+ Add</button>`}
+              </div>
+            `;
+          }).join("") || `<p style="color:var(--text-muted);font-size:0.88rem">No matching websites.</p>`;
+          list.querySelectorAll(".m-add-dir").forEach(b => b.onclick = () => {
+            const s = DIRECTORY.find(x => x.id === b.dataset.id);
+            if (s && !inWorkspace(s.id, s.url)) {
+              activeRecord().items.push({ ...s, item_type: "directory", website_id: s.id });
+              saveTinyDb(); toast("Added " + s.name); drawDir(); render();
+            }
+          });
+        };
+        r.querySelectorAll(".modal-tab").forEach(t => t.onclick = () => {
+          r.querySelectorAll(".modal-tab").forEach(x => x.classList.remove("active"));
+          t.classList.add("active");
+          tab = t.dataset.tab;
+          r.querySelector("#m-dir-pane").classList.toggle("hidden", tab !== "directory");
+          r.querySelector("#m-cust-pane").classList.toggle("hidden", tab !== "custom");
+        });
+        r.querySelector("#m-dir-q").oninput = drawDir;
+        drawDir();
+        r.querySelector("#c-cancel").onclick = closeModal;
+        r.querySelector("#m-cust-pane").onsubmit = (e) => {
+          e.preventDefault();
+          const name = r.querySelector("#c-name").value.trim();
+          const check = validateUrl(r.querySelector("#c-url").value);
+          if (!check.ok) { const b = r.querySelector("#c-err"); b.textContent = check.error; b.classList.remove("hidden"); return; }
+          if (inWorkspace(null, check.url)) { const b = r.querySelector("#c-err"); b.textContent = "Already in workspace."; b.classList.remove("hidden"); return; }
+          activeRecord().items.push({ id: "c_"+Date.now(), item_type: "custom", name, url: check.url, accent_color: "#0F766E", category_name: "Custom" });
+          saveTinyDb(); closeModal(); toast("Added " + name); render();
+        };
+      });
+    }
+
+    function cardHtml(s, mode, idx, total) {
+      const added = mode === "directory" && inWorkspace(s.id, s.url);
+      if (mode === "workspace") {
+        return `
+          <article class="site-card" data-idx="${idx}">
+            <div class="site-card-top">
+              <div class="site-avatar" style="background:${esc(s.accent_color || '#4f46e5')}">${esc(initialsOf(s.name))}</div>
+              <div class="site-meta"><div class="site-name">${esc(s.name)}</div><div class="site-domain">${esc(domainOf(s.url))}</div></div>
+              <span class="badge">${esc(s.category_name || 'Custom')}</span>
+            </div>
+            ${s.description ? `<p class="site-desc">${esc(s.description)}</p>` : ""}
+            <div class="site-actions">
+              <div style="display:flex;gap:6px;align-items:center">
+                <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" draggable="false" class="btn btn-primary btn-sm" style="background:#4f46e5">Open &nearr;</a>
+                <button type="button" class="icon-btn mv-up" data-idx="${idx}" ${idx===0?"disabled":""} title="Move up">&uarr;</button>
+                <button type="button" class="icon-btn mv-dn" data-idx="${idx}" ${idx>=total-1?"disabled":""} title="Move down">&darr;</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm rm-btn" data-idx="${idx}">Remove</button>
+            </div>
+          </article>
+        `;
+      }
+      return `
+        <article class="site-card">
+          <div class="site-card-top">
+            <div class="site-avatar" style="background:${esc(s.accent_color || '#4f46e5')}">${esc(initialsOf(s.name))}</div>
+            <div class="site-meta"><div class="site-name">${esc(s.name)}</div><div class="site-domain">${esc(domainOf(s.url))}</div></div>
+            ${s.is_featured ? `<span class="badge badge-accent">Featured</span>` : `<span class="badge">${esc(s.category_name)}</span>`}
+          </div>
+          <p class="site-desc">${esc(s.description)}</p>
+          <div class="site-actions">
+            <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" draggable="false" class="btn btn-ghost btn-sm">Visit &nearr;</a>
+            ${added ? `<span class="badge badge-success">Added</span>` : `<button type="button" class="btn btn-secondary btn-sm add-btn" data-id="${esc(s.id)}">+ Add</button>`}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHeader() {
+      const rec = activeRecord();
+      const isOnboarding = !rec.onboarded && currentRoute === "/";
+      const links = [
+        { r: "/", l: "Workspace" },
+        { r: "/discover", l: "Directory" },
+        { r: "/settings", l: "Settings" }
+      ];
+      const navHtml = isOnboarding ? "" : links.map(x => `<a href="#${x.r}" class="nav-link ${currentRoute===x.r?'active':''}" data-route="${x.r}">${x.l}</a>`).join("");
+      document.getElementById("desktop-nav").innerHTML = navHtml;
+      document.getElementById("desktop-nav").style.display = isOnboarding ? "none" : "";
+      document.getElementById("mobile-nav").innerHTML = navHtml;
+
+      const isDark = rec.theme === "dark";
+      document.getElementById("header-actions").innerHTML = `
+        <button type="button" class="icon-btn" id="q-theme" title="Toggle theme" aria-label="Toggle theme">${isDark ? "&#9728;" : "&#9790;"}</button>
+        ${
+          tinyDb.currentPhone
+            ? `<span class="sync-pill synced"><span class="sync-dot"></span><span>${esc(tinyDb.currentPhone)}</span></span>
+               <button type="button" class="btn btn-secondary btn-sm" id="signout-btn">Sign out</button>`
+            : `<button type="button" class="btn btn-ghost btn-sm" id="signin-btn">Sign in</button>
+               <button type="button" class="btn btn-primary btn-sm" id="get-started-btn" style="background:#4f46e5">Get Started</button>`
+        }
+      `;
+      document.getElementById("q-theme").onclick = () => {
+        rec.theme = isDark ? "light" : "dark";
+        applyTheme(rec.theme); saveTinyDb(); render();
+      };
+      const si = document.getElementById("signin-btn");
+      if (si) si.onclick = openPhoneSignInModal;
+      const gs = document.getElementById("get-started-btn");
+      if (gs) gs.onclick = openPhoneSignInModal;
+      const so = document.getElementById("signout-btn");
+      if (so) so.onclick = () => {
+        tinyDb.currentPhone = null; saveTinyDb(); applyTheme(activeRecord().theme); toast("Signed out."); render();
+      };
+    }
+
+    function render() {
+      renderHeader();
+      const root = document.getElementById("main-view");
+      const rec = activeRecord();
+      const aud = rec.audience_preference || "individual";
+      const copy = AUDIENCE_COPY[aud] || AUDIENCE_COPY.individual;
+
+      if (currentRoute === "/" && !rec.onboarded) {
+        root.innerHTML = `
+          <section class="onboarding-stage">
+            <div class="onboarding-badge">Harbor Personal Web Workspace</div>
+            <h1 class="onboarding-title">How do you primarily use the web?</h1>
+            <p class="onboarding-sub">
+              Choose your profile to set up your starting workspace and suggestions. You can still access all 67 websites and customize everything anytime.
+            </p>
+            <div class="audience-grid">
+              ${[
+                ["student", "Student", "Courses, research libraries, flashcards, notes, and study tools.", "&#127891;"],
+                ["professional", "Professional", "Engineering, design, project trackers, email, and daily work tools.", "&#128188;"],
+                ["individual", "Individual", "Everyday utilities, reading, maps, translation, music, and security.", "&#127760;"],
+                ["business", "Business", "Team operations, payments, CRM, spreadsheets, and scheduling.", "&#127970;"]
+              ].map(([k, t, d, icon]) => `
+                <button type="button" class="audience-option" data-pick-aud="${k}">
+                  <div class="audience-icon">${icon}</div>
+                  <div><span class="audience-title">${t}</span><span class="audience-desc">${d}</span></div>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+        root.querySelectorAll("[data-pick-aud]").forEach(btn => btn.onclick = () => {
+          applyAudiencePreset(btn.dataset.pickAud, true);
+          toast("Workspace set up for " + btn.dataset.pickAud);
+          render();
+        });
+        return;
+      }
+
+      if (currentRoute === "/") {
+        const sugs = searchDirectory("", "all").filter(s => s.is_featured).slice(0, 8);
+        root.innerHTML = `
+          <section class="hero-banner">
+            <h1 class="hero-banner-title">Discover trusted websites &amp; daily tools</h1>
+            <p class="hero-banner-sub">Browse 67+ verified websites across 12+ categories and keep your workspace one click away.</p>
+            <form class="hero-search-pill" id="hero-search-form">
+              <input type="search" id="h-search" placeholder="What website are you looking for?" aria-label="Search websites" />
+              <div class="hero-search-divider"></div>
+              <select id="h-cat" aria-label="Filter category">
+                <option value="all">All Categories</option>
+                ${CATEGORIES.map(c => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join("")}
+              </select>
+              <button type="submit" class="btn btn-primary btn-sm" style="background:#4f46e5;padding:9px 18px">Search</button>
+            </form>
+            <div class="hero-stats-row">
+              <div class="hero-stat-box"><div class="hero-stat-num">${DIRECTORY.length}+</div><div class="hero-stat-lbl">Websites</div></div>
+              <div class="hero-stat-box"><div class="hero-stat-num">${CATEGORIES.length}+</div><div class="hero-stat-lbl">Categories</div></div>
+              <div class="hero-stat-box"><div class="hero-stat-num">${rec.items.length}</div><div class="hero-stat-lbl">In Workspace</div></div>
+            </div>
+          </section>
+
+          <div id="h-search-out" class="hidden" style="margin-bottom:28px"></div>
+
+          <section style="margin-bottom:40px">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">${esc(copy.eyebrow)} (${rec.items.length})</h2>
+                <p style="font-size:0.86rem;color:var(--text-secondary)">${esc(copy.subtitle)}</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn btn-secondary btn-sm" id="t-layout">${rec.layout_mode==='list'?'Grid view':'List view'}</button>
+                <button type="button" class="btn btn-primary btn-sm" id="add-ws-btn" style="background:#4f46e5">+ Add website</button>
+              </div>
+            </div>
+            ${
+              rec.items.length === 0
+                ? `<div class="empty-state"><h3>Your workspace is empty</h3><p style="margin-bottom:14px">Add websites from the directory or save any custom URL.</p><button type="button" class="btn btn-primary btn-sm" id="empty-add-btn">+ Add website</button></div>`
+                : `<div class="${rec.layout_mode==='list'?'cards-list':'cards-grid'}" id="ws-list">${rec.items.map((s,i) => cardHtml(s, "workspace", i, rec.items.length)).join("")}</div>`
+            }
+          </section>
+
+          <section>
+            <div class="section-header">
+              <h2 class="section-title">Recommended for ${esc(aud[0].toUpperCase()+aud.slice(1))}</h2>
+              <button type="button" class="btn btn-ghost btn-sm" id="go-dir">Browse all 67 &rarr;</button>
+            </div>
+            <div class="cards-grid" id="sug-list">${sugs.map(s => cardHtml(s, "directory")).join("")}</div>
+          </section>
+        `;
+
+        root.querySelector("#t-layout").onclick = () => { rec.layout_mode = rec.layout_mode==="list"?"grid":"list"; saveTinyDb(); render(); };
+        root.querySelector("#add-ws-btn").onclick = () => openAddWebsiteModal("directory");
+        const eb = root.querySelector("#empty-add-btn");
+        if (eb) eb.onclick = () => openAddWebsiteModal("directory");
+        root.querySelector("#go-dir").onclick = () => { currentRoute = "/discover"; render(); };
+        root.querySelectorAll(".mv-up").forEach(b => b.onclick = () => { const i = +b.dataset.idx; [rec.items[i-1], rec.items[i]] = [rec.items[i], rec.items[i-1]]; saveTinyDb(); render(); });
+        root.querySelectorAll(".mv-dn").forEach(b => b.onclick = () => { const i = +b.dataset.idx; [rec.items[i], rec.items[i+1]] = [rec.items[i+1], rec.items[i]]; saveTinyDb(); render(); });
+        root.querySelectorAll(".rm-btn").forEach(b => b.onclick = () => { rec.items.splice(+b.dataset.idx, 1); saveTinyDb(); render(); });
+        root.querySelectorAll(".add-btn").forEach(b => b.onclick = () => {
+          const s = DIRECTORY.find(x => x.id === b.dataset.id);
+          if (s && !inWorkspace(s.id, s.url)) { rec.items.push({ ...s, item_type: "directory", website_id: s.id }); saveTinyDb(); toast("Added " + s.name); render(); }
+        });
+
+        const runHeroSearch = () => {
+          const q = root.querySelector("#h-search").value.trim();
+          const cat = root.querySelector("#h-cat").value;
+          const box = root.querySelector("#h-search-out");
+          if (!q && cat === "all") { box.classList.add("hidden"); return; }
+          box.classList.remove("hidden");
+          const hits = searchDirectory(q, cat).slice(0, 12);
+          box.innerHTML = `<div class="panel" style="padding:16px"><div style="font-size:0.82rem;font-weight:600;color:var(--text-muted);margin-bottom:10px">SEARCH RESULTS (${hits.length})</div><div class="cards-grid">${hits.map(s => cardHtml(s,"directory")).join("") || "<p>No matches.</p>"}</div></div>`;
+          box.querySelectorAll(".add-btn").forEach(b => b.onclick = () => {
+            const s = DIRECTORY.find(x => x.id === b.dataset.id);
+            if (s && !inWorkspace(s.id, s.url)) { rec.items.push({ ...s, item_type: "directory", website_id: s.id }); saveTinyDb(); toast("Added " + s.name); render(); }
+          });
+        };
+        root.querySelector("#hero-search-form").onsubmit = (e) => { e.preventDefault(); runHeroSearch(); };
+        root.querySelector("#h-search").oninput = runHeroSearch;
+        root.querySelector("#h-cat").onchange = runHeroSearch;
+      } else if (currentRoute === "/discover") {
+        let cat = "all", q = "";
+        root.innerHTML = `
+          <div class="section-header" style="margin-bottom:16px"><div><h1 style="font-size:1.5rem">Website Directory</h1><p style="color:var(--text-secondary);font-size:0.9rem">67 curated websites across 12 categories.</p></div><button type="button" class="btn btn-primary btn-sm" id="d-cust" style="background:#4f46e5">+ Add custom URL</button></div>
+          <div class="search-box" style="margin-bottom:16px"><span class="search-icon">&#128269;</span><input type="search" id="d-search" class="search-input" placeholder="Search by name, keyword, or category..." /></div>
+          <div class="category-bar" id="d-cats"><button type="button" class="pill active" data-cat="all">All</button>${CATEGORIES.map(c => `<button type="button" class="pill" data-cat="${esc(c.slug)}">${esc(c.name)}</button>`).join("")}</div>
+          <div class="cards-grid" id="d-grid"></div>
+        `;
+        const draw = () => {
+          const items = searchDirectory(q, cat);
+          const g = root.querySelector("#d-grid");
+          g.innerHTML = items.map(s => cardHtml(s, "directory")).join("") || `<div class="empty-state"><h3>No matches</h3></div>`;
+          g.querySelectorAll(".add-btn").forEach(b => b.onclick = () => {
+            const s = DIRECTORY.find(x => x.id === b.dataset.id);
+            if (s && !inWorkspace(s.id, s.url)) { rec.items.push({ ...s, item_type: "directory", website_id: s.id }); saveTinyDb(); toast("Added " + s.name); draw(); }
+          });
+        };
+        root.querySelector("#d-cust").onclick = () => openAddWebsiteModal("custom");
+        root.querySelector("#d-search").oninput = (e) => { q = e.target.value; draw(); };
+        root.querySelectorAll("#d-cats .pill").forEach(p => p.onclick = () => {
+          root.querySelectorAll("#d-cats .pill").forEach(x => x.classList.remove("active")); p.classList.add("active"); cat = p.dataset.cat; draw();
+        });
+        draw();
+      } else if (currentRoute === "/settings") {
+        const storedPhones = Object.keys(tinyDb.users);
+        root.innerHTML = `
+          <div style="max-width:680px;margin:0 auto;display:grid;gap:20px">
+            <section class="panel">
+              <h1 style="font-size:1.35rem;margin-bottom:14px">Workspace Settings</h1>
+              <div class="form-group">
+                <label class="form-label">Profile type</label>
+                <select class="form-select" id="s-aud">
+                  <option value="student" ${aud==='student'?'selected':''}>Student</option>
+                  <option value="professional" ${aud==='professional'?'selected':''}>Professional</option>
+                  <option value="individual" ${aud==='individual'?'selected':''}>Individual</option>
+                  <option value="business" ${aud==='business'?'selected':''}>Business</option>
+                </select>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="form-group"><label class="form-label">Theme</label><select class="form-select" id="s-theme"><option value="light" ${rec.theme==='light'?'selected':''}>Light</option><option value="dark" ${rec.theme==='dark'?'selected':''}>Dark</option></select></div>
+                <div class="form-group"><label class="form-label">Card layout</label><select class="form-select" id="s-layout"><option value="grid" ${rec.layout_mode==='grid'?'selected':''}>Grid</option><option value="list" ${rec.layout_mode==='list'?'selected':''}>Compact list</option></select></div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="apply-preset-btn">Load starter websites for ${esc(aud)}</button>
+            </section>
+
+            <section class="panel">
+              <div class="section-header" style="margin-bottom:10px">
+                <div><h2 style="font-size:1.1rem">Manage &amp; Add Websites (${rec.items.length})</h2></div>
+                <button type="button" class="btn btn-primary btn-sm" id="set-add-site" style="background:#4f46e5">+ Add websites</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+                ${rec.items.map((item, idx) => `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--border-subtle);border-radius:8px">
+                    <div style="min-width:0"><strong style="font-size:0.9rem">${esc(item.name)}</strong><div style="font-size:0.78rem;color:var(--text-muted)">${esc(item.url)}</div></div>
+                    <button type="button" class="btn btn-ghost btn-sm set-rm-btn" data-idx="${idx}">Remove</button>
+                  </div>
+                `).join("") || `<p style="color:var(--text-muted);font-size:0.88rem">No websites saved yet.</p>`}
+              </div>
+            </section>
+
+            <section class="panel">
+              <h2 style="font-size:1.1rem;margin-bottom:8px">Tiny DB Storage (${storedPhones.length} phone account(s))</h2>
+              <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:10px">
+                Phone-number sign-ins stored locally in your browser's Tiny DB (<code>localStorage</code> + <code>IndexedDB</code>).
+              </p>
+              <div style="font-size:0.82rem;font-family:var(--font-mono);background:var(--bg-canvas);padding:10px;border-radius:8px;border:1px solid var(--border-subtle);overflow-x:auto">
+                ${storedPhones.length ? storedPhones.map(p => `${esc(p)} &rarr; ${tinyDb.users[p].items.length} site(s)`).join("<br/>") : "No phone accounts saved yet. Click Sign in in the header."}
+              </div>
+            </section>
+          </div>
+        `;
+        root.querySelector("#s-aud").onchange = (e) => { rec.audience_preference = e.target.value; saveTinyDb(); render(); };
+        root.querySelector("#s-theme").onchange = (e) => { rec.theme = e.target.value; applyTheme(rec.theme); saveTinyDb(); render(); };
+        root.querySelector("#s-layout").onchange = (e) => { rec.layout_mode = e.target.value; saveTinyDb(); render(); };
+        root.querySelector("#apply-preset-btn").onclick = () => { applyAudiencePreset(rec.audience_preference, true); toast("Loaded starter set."); render(); };
+        root.querySelector("#set-add-site").onclick = () => openAddWebsiteModal("directory");
+        root.querySelectorAll(".set-rm-btn").forEach(b => b.onclick = () => { rec.items.splice(+b.dataset.idx, 1); saveTinyDb(); render(); });
+      } else {
+        root.innerHTML = `<div class="panel" style="max-width:720px;margin:0 auto"><h1>${currentRoute==='/privacy'?'Privacy Policy':'Terms of Service'}</h1><p style="margin-top:12px;color:var(--text-secondary)">Harbor stores only the minimum data needed to save and synchronize your personal web workspace, with zero ad trackers.</p></div>`;
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-route]");
+      if (a) { e.preventDefault(); currentRoute = a.dataset.route; render(); }
+    });
+
+    try {
+      render();
+    } catch (err) {
+      const mv = document.getElementById("main-view");
+      if (mv) mv.innerHTML = `<div class="alert alert-danger">Render error: ${String(err && err.message || err)}</div>`;
+    }
+  </script>
+</body>
+</html>
